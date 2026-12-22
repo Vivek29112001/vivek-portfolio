@@ -147,6 +147,32 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .results dt { font: 600 1.75rem/1 var(--display); letter-spacing: -0.02em; }
 .stack { color: var(--soft); font-size: 0.9375rem; }
 
+.project-owner { font-weight: 600; }
+.band-deep .project-owner { color: var(--mark); }
+.band-deep .results { border-color: var(--mint); }
+.band-deep .results > div { grid-template-columns: 7.5rem 1fr; }
+.band-deep .stack { color: #c4dccd; }
+
+.mcp { background: var(--sheet); color: var(--ink); padding: clamp(1.1rem, 3vw, 2rem); }
+.mcp :focus-visible { outline-color: var(--deep); }
+.mcp-asks { display: grid; gap: 0.4rem; }
+.mcp-asks button { min-height: 2.75rem; padding: 0.5rem 0.9rem; border: 1px solid var(--rule); background: transparent; font-weight: 500; line-height: 1.3; text-align: left; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.mcp-asks button:hover { border-color: var(--deep); }
+.mcp-asks button[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: #fff; }
+.mcp-run { display: grid; align-content: start; min-height: 25rem; margin-top: 1.5rem; }
+.mcp-title { font-weight: 600; }
+.mcp-run ol { position: relative; margin-top: 0.75rem; }
+.mcp-run ol::before { content: ""; position: absolute; left: 2.6rem; top: 0; bottom: 0; width: 2px; background: var(--deep); transform-origin: top; }
+.mcp-run li { position: relative; display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 0 1rem; align-items: center; padding-block: 0.55rem; }
+.mcp-service { grid-row: 1 / span 2; padding: 0.4rem 0.2rem; background: var(--mark); font-weight: 700; font-size: 0.9375rem; text-align: center; }
+.mcp-action { font-weight: 600; line-height: 1.3; }
+.mcp-found { color: var(--soft); line-height: 1.35; }
+.mcp-answer { display: grid; justify-items: start; gap: 0.6rem; margin-top: 0.9rem; padding: 1rem; background: var(--bar); }
+.mcp-answer p { font: 600 1.25rem/1.35 var(--display); letter-spacing: -0.01em; }
+.mcp-answer[data-verified="false"] { background: #fbe9e6; }
+.mcp-answer[data-verified="false"] .stamp { color: var(--reject); transform: rotate(3deg); }
+.mcp-note { margin-top: 1rem; font-size: 0.875rem; color: var(--soft); }
+
 .loop { width: 100%; max-width: 30rem; margin-inline: auto; }
 .loop-track { fill: none; stroke: var(--rule); stroke-width: 2; }
 .loop-run { fill: none; stroke: var(--deep); stroke-width: 6; stroke-dasharray: 14 86; transform-origin: 200px 182px; transform: rotate(-90deg); }
@@ -268,6 +294,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .js .impact[data-seen="false"] .impact-bar span { transform: none; }
   .edge[data-on="true"] { animation: flow 0.7s linear infinite; }
   .redactor-out mark { animation: mark 0.35s var(--out); }
+  .mcp-run li { animation: deal 0.4s var(--out) both; animation-delay: calc(0.15s + var(--i) * 0.45s); }
+  .mcp-run ol::before { animation: grow calc(var(--n) * 0.45s) linear both; }
+  .mcp-answer { animation: deal 0.45s var(--out) both; animation-delay: calc(0.3s + var(--n) * 0.45s); }
+  .mcp-answer .stamp { animation: stamp 0.28s cubic-bezier(0.3, 1.6, 0.6, 1) both; animation-delay: calc(0.65s + var(--n) * 0.45s); }
   .loop-run { animation: orbit 5s linear infinite; }
   .loop-step rect { animation: visit 5s linear infinite; animation-delay: calc(var(--i) * 1.25s - 0.25s); }
   .wire[data-on="true"] { stroke-dasharray: 1; animation: draw 0.45s ease-out both; }
@@ -284,6 +314,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   }
 }
 @keyframes rise { from { transform: translateY(105%); } }
+@keyframes grow { from { transform: scaleY(0); } }
 @keyframes stamp { from { transform: scale(1.9) rotate(-14deg); opacity: 0; } }
 @keyframes flow { to { stroke-dashoffset: -11; } }
 @keyframes mark { from { background-size: 0; opacity: 0; transform: translateY(-3px); } }

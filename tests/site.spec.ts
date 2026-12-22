@@ -36,6 +36,13 @@ test("redactor updates as you type", async ({ page }) => {
   await expect(page.locator(".redactor-out")).toHaveText("token GitHub token removed");
 });
 
+test("cloud platform demo refuses to answer without evidence", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Did anyone log in from a new country?" }).click();
+  await expect(page.locator(".mcp-answer")).toHaveAttribute("data-verified", "false");
+  await expect(page.locator(".mcp-answer p")).toContainText("Can’t say");
+});
+
 test("router demo and skill tabs respond", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Hi, how are you?" }).click();
@@ -49,7 +56,7 @@ test("router demo and skill tabs respond", async ({ page }) => {
 test("old contact details are gone", async ({ page }) => {
   await page.goto("/");
   const html = await page.content();
-  for (const old of ["vivek15292001", "vivek2911/", "2911vivek", "7535830482"]) expect(html).not.toContain(old);
+  for (const old of ["vivek15292001", "vivek2911/", "2911vivek", "7535830482", "Dhanush"]) expect(html).not.toContain(old);
 });
 
 test("no accessibility violations and no sideways scroll", async ({ page }) => {

@@ -5,13 +5,14 @@ import { EvidenceRun } from "@/components/EvidenceRun";
 import { GuardLoop } from "@/components/GuardLoop";
 import { Header } from "@/components/Header";
 import { Impact } from "@/components/Impact";
+import { McpDemo } from "@/components/McpDemo";
 import { PlatformStory } from "@/components/PlatformStory";
 import { Redactor } from "@/components/Redactor";
 import { RouterDemo } from "@/components/RouterDemo";
 import { Skills } from "@/components/Skills";
 import { certifications, education } from "@/content/background";
 import { profile } from "@/content/profile";
-import { bear, codeguard, moreCode } from "@/content/projects";
+import { bear, cloud, codeguard, moreCode } from "@/content/projects";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -90,6 +91,22 @@ export default function Home() {
 
         <section id="projects" aria-labelledby="projects-title">
           <div className="wrap section projects-head"><h2 id="projects-title">Projects</h2></div>
+          <article className="project band-deep">
+            <div className="wrap project-grid">
+              <div className="project-text">
+                <h3>{cloud.name}</h3>
+                <p className="project-owner">{cloud.owner}</p>
+                <p className="project-summary">{cloud.summary}</p>
+                <p>{cloud.detail}</p>
+                <dl className="results">
+                  {cloud.results.map((r) => <div key={r.label}><dt>{r.value}</dt><dd>{r.label}</dd></div>)}
+                </dl>
+                <p className="stack">{cloud.stack.join(", ")}</p>
+                <p><a href="#platform">See how the platform fits together</a></p>
+              </div>
+              <McpDemo />
+            </div>
+          </article>
           <article className="project band-pale">
             <div className="wrap project-grid">
               <div className="project-text">
