@@ -64,7 +64,7 @@ export default function Home() {
         <section className="band-pale" aria-labelledby="impact-title">
           <div className="wrap section">
             <h2 id="impact-title">What my work cut</h2>
-            <p className="lead">Each full bar is how things were before. The dark part is what’s left.</p>
+            <p className="lead">Each full bar is how things were before. The solid part is what’s left.</p>
             <Impact />
           </div>
         </section>

@@ -46,7 +46,7 @@ export function ClaimField() {
 
     const draw = (dt: number) => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = "rgba(223,240,227,.16)";
+      ctx.fillStyle = "rgba(231,235,255,.18)";
       for (let y = 0; y < height; y += 13) ctx.fillRect(gate, y, 1, 6);
       claims.forEach((c, i) => {
         const past = c.x + c.w / 2 > gate;
@@ -59,8 +59,8 @@ export function ClaimField() {
         const behind = c.y > text.top && c.y < text.bottom && c.x < text.right && c.x + c.w > text.left;
         ctx.globalAlpha = behind ? 0.3 : 1;
         ctx.fillStyle = rejected
-          ? `rgba(255,140,120,${Math.max(0, 0.6 - c.fall / 420)})`
-          : past ? `rgba(150,226,180,${0.3 + near * 0.6})` : `rgba(223,240,227,${0.13 + near * 0.6})`;
+          ? `rgba(255,120,130,${Math.max(0, 0.6 - c.fall / 420)})`
+          : past ? `rgba(255,185,94,${0.3 + near * 0.6})` : `rgba(157,180,255,${0.13 + near * 0.6})`;
         ctx.fillRect(c.x, c.y - 2 - near * 2, c.w, 4 + near * 4);
         ctx.globalAlpha = 1;
         if (c.x > width || c.y > height || c.fall > 250) claims[i] = make(-80 - Math.random() * 60);
