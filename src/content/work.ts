@@ -1,51 +1,83 @@
-export type WorkItem = { name: string; built: string; result: string };
+export type NodeId =
+  | "aws" | "discovery" | "docs" | "compiler" | "question" | "redaction" | "evidence"
+  | "planner" | "retrieval" | "verification" | "synthesis" | "graph" | "answer";
 
-/** Results marked "estimated" are estimates on the resume too. Keep both in step. */
-export const cybercube: WorkItem[] = [
+export type Step = { name: string; built: string; result: string; nodes: NodeId[] };
+
+/** What I built on the platform, in the order the diagram tells it. */
+export const platform: Step[] = [
   {
-    name: "Investigation layer",
-    built: "Answers analysts’ questions over stored AWS scan evidence, and cites the source for each answer.",
-    result: "Estimated 60% less manual investigation time",
+    name: "Find everything in the account",
+    built: "Account-wide, multi-region resource discovery. Durable workers hold PostgreSQL leases, so a scan can pause and resume.",
+    result: "One scan covers every enabled region, instead of a manual run per region.",
+    nodes: ["aws", "discovery", "evidence"],
   },
   {
-    name: "Multi-agent workflow",
-    built: "LangGraph agents plan, retrieve, verify and synthesize, calling AWS tools over MCP.",
-    result: "Claims without stored evidence are rejected",
+    name: "Turn rule documents into checks",
+    built: "A compiler reads cloud providers’ rule documentation and produces executable checks. It replaced checks written by hand, one per rule.",
+    result: "An estimated 70% less effort to add a rule.",
+    nodes: ["docs", "compiler", "evidence"],
   },
   {
-    name: "Rule compiler",
-    built: "Turns cloud providers’ rule documentation into executable checks, replacing checks written by hand.",
-    result: "Estimated 70% less effort to add a rule",
+    name: "Strip secrets before any model call",
+    built: "A redaction guardrail removes cloud keys, tokens and database credentials. Evidence ranking sends only relevant records, and calls fail over between models.",
+    result: "An estimated 40–50% fewer tokens per query.",
+    nodes: ["question", "redaction", "retrieval"],
   },
   {
-    name: "Cost and safety controls",
-    built: "Ranks evidence before the model sees it, fails over between models, and strips keys, tokens and database credentials from every LLM call.",
-    result: "Estimated 40–50% fewer tokens per query",
+    name: "Make agents check each other",
+    built: "A LangGraph workflow plans, retrieves, verifies and synthesizes, calling AWS tools over MCP.",
+    result: "The verification agent rejects claims that stored evidence doesn’t back.",
+    nodes: ["planner", "retrieval", "verification", "synthesis", "evidence"],
   },
   {
-    name: "Discovery and batch scans",
-    built: "Finds resources across a whole AWS account. Durable workers use PostgreSQL leases, so a scan can pause and resume.",
-    result: "One scan covers every enabled region",
+    name: "Answer with sources",
+    built: "The investigation layer answers analysts’ questions in plain language, and cites the scan evidence behind each answer.",
+    result: "An estimated 60% less manual investigation time.",
+    nodes: ["question", "evidence", "synthesis", "answer"],
   },
   {
-    name: "Anomaly detection",
-    built: "Python pipelines for infrastructure monitoring, using Isolation Forest and statistical thresholds.",
-    result: "About 40% fewer false-positive alerts",
-  },
-  {
-    name: "Service delivery",
-    built: "AI services shipped as FastAPI and Docker microservices through CI/CD, with caching and query tuning.",
-    result: "30% lower API latency",
-  },
-  {
-    name: "GraphRAG",
-    built: "A Neo4j graph of identities, policies, resources and findings, for attack-path questions that need several hops.",
-    result: "In progress",
+    name: "Next: follow the attack path",
+    built: "A GraphRAG layer on Neo4j that links identities, policies, resources and findings, for questions that need several hops.",
+    result: "In progress.",
+    nodes: ["graph", "retrieval"],
   },
 ];
 
-export const jio = [
-  "Shipped features for MyJio and JioSaavn that feed personalization and recommendation pipelines used by millions of people a day.",
-  "Added caching to backend API data flows, which sped up content delivery and took load off the backend.",
-  "Rebuilt legacy frontend modules in React, with a smaller bundle and faster loading on mobile.",
+/** `after` is what remains when "before" is 100. */
+export const impact = [
+  { label: "Manual investigation time", change: "60%", after: 40, note: "Estimated" },
+  { label: "Effort to add a new rule", change: "70%", after: 30, note: "Estimated" },
+  { label: "Tokens per query", change: "40–50%", after: 55, note: "Estimated" },
+  { label: "False-positive alerts", change: "40%", after: 60, note: "Approximate" },
+  { label: "API latency", change: "30%", after: 70, note: "After caching and query tuning" },
+];
+
+export const career = [
+  {
+    when: "June 2025 to present",
+    role: "Senior Software Engineer (AI Engineering)",
+    where: "CyberCube Services, New Delhi. Promoted from Software Engineer in April 2026.",
+    points: [
+      "Core engineer on the AI-driven cloud security and compliance platform shown above.",
+      "Built anomaly-detection pipelines in Python with Isolation Forest and statistical thresholds.",
+      "Shipped AI services as FastAPI and Docker microservices through CI/CD.",
+    ],
+  },
+  {
+    when: "January 2024 to May 2025",
+    role: "Software Developer (SDE-1)",
+    where: "Jio Platforms",
+    points: [
+      "Shipped features for MyJio and JioSaavn that feed recommendation pipelines used by millions of people a day.",
+      "Added caching to backend API data flows, taking load off high-traffic services.",
+      "Rebuilt legacy frontend modules in React, with a smaller bundle and faster loading on mobile.",
+    ],
+  },
+  {
+    when: "October to December 2023",
+    role: "Teaching Assistant",
+    where: "Coding Ninjas",
+    points: ["Mentored students in Python, data structures and algorithms, and reviewed their code."],
+  },
 ];

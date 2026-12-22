@@ -1,9 +1,17 @@
+import { Career } from "@/components/Career";
+import { ClaimField } from "@/components/ClaimField";
 import { CopyEmail } from "@/components/CopyEmail";
-import { EvidenceCheck } from "@/components/EvidenceCheck";
-import { certifications, education, skills } from "@/content/background";
+import { EvidenceRun } from "@/components/EvidenceRun";
+import { GuardLoop } from "@/components/GuardLoop";
+import { Header } from "@/components/Header";
+import { Impact } from "@/components/Impact";
+import { PlatformStory } from "@/components/PlatformStory";
+import { Redactor } from "@/components/Redactor";
+import { RouterDemo } from "@/components/RouterDemo";
+import { Skills } from "@/components/Skills";
+import { certifications, education } from "@/content/background";
 import { profile } from "@/content/profile";
-import { moreCode, projects } from "@/content/projects";
-import { cybercube, jio } from "@/content/work";
+import { bear, codeguard, moreCode } from "@/content/projects";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -17,33 +25,27 @@ const jsonLd = {
   sameAs: [profile.linkedin, profile.github],
 };
 
+const headline = ["I build LLM agents", "that have to show", "their evidence."];
+
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
-      <header className="top">
-        <div className="wrap">
-          <a className="name" href="#main">{profile.name}</a>
-          <nav aria-label="Main">
-            <a href="#work">Work</a>
-            <a href="#projects">Projects</a>
-            <a href="#background">Background</a>
-            <a href="#contact">Contact</a>
-          </nav>
-        </div>
-      </header>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <Header name={profile.name} />
 
       <main id="main">
-        <div className="hero">
+        <div id="top" className="hero">
+          <ClaimField />
           <div className="wrap hero-grid">
             <div className="intro">
-              <h1>I build LLM agents that have to show their evidence.</h1>
+              <h1>
+                {headline.map((line, i) => (
+                  <span className="line" key={line}><span style={{ "--i": i } as React.CSSProperties}>{line} </span></span>
+                ))}
+              </h1>
               <p>
-                I’m Vivek, a senior software engineer at CyberCube in New Delhi, working on AI for cloud security. Three
-                years in software, the last year and a half on production agents, retrieval and the guardrails around them.
+                I’m Vivek, a senior software engineer at CyberCube in New Delhi. Three years in software, the last year and
+                a half on production agents, retrieval and the guardrails around them.
               </p>
               <div className="actions">
                 <a className="button" href={profile.resume} download>Download resume (PDF)</a>
@@ -54,112 +56,110 @@ export default function Home() {
                 <a href={profile.github}>GitHub</a>
               </p>
             </div>
-            <EvidenceCheck />
+            <EvidenceRun />
           </div>
         </div>
 
-        <section id="work" className="wrap section" aria-labelledby="work-title">
-          <h2 id="work-title">Work</h2>
-          <article>
-            <div className="job">
-              <h3>CyberCube Services</h3>
-              <ul className="roles">
-                <li><strong>Senior Software Engineer (AI Engineering)</strong> <span>April 2026 to present</span></li>
-                <li><strong>Software Engineer</strong> <span>June 2025 to April 2026</span></li>
-              </ul>
-              <p>
-                Core engineer on an AI-driven cloud security and compliance platform. It scans AWS accounts, checks
-                resources against compliance rules, and lets security teams ask questions about the results in plain language.
-              </p>
-            </div>
-            <ul className="ledger">
-              {cybercube.map((w) => (
-                <li key={w.name}>
-                  <h4>{w.name}</h4>
-                  <p>{w.built}</p>
-                  <p className="result">{w.result}</p>
-                </li>
-              ))}
-            </ul>
-          </article>
-
-          <div className="earlier">
-            <article>
-              <h3>Jio Platforms</h3>
-              <ul className="roles">
-                <li><strong>Software Developer (SDE-1)</strong> <span>January 2024 to May 2025</span></li>
-              </ul>
-              <ul className="points">{jio.map((p) => <li key={p}>{p}</li>)}</ul>
-            </article>
-            <article>
-              <h3>Coding Ninjas</h3>
-              <ul className="roles">
-                <li><strong>Teaching Assistant</strong> <span>October to December 2023</span></li>
-              </ul>
-              <ul className="points"><li>Mentored students in Python, data structures and algorithms, and reviewed their code.</li></ul>
-            </article>
+        <section className="band-pale" aria-labelledby="impact-title">
+          <div className="wrap section">
+            <h2 id="impact-title">What my work cut</h2>
+            <p className="lead">Each full bar is how things were before. The dark part is what’s left.</p>
+            <Impact />
           </div>
         </section>
 
-        <section id="projects" className="wrap section" aria-labelledby="projects-title">
-          <h2 id="projects-title">Projects</h2>
-          {projects.map((p) => (
-            <article className="project" key={p.name}>
-              <div>
-                <h3>{p.name}</h3>
-                <p className="summary">{p.summary}</p>
-                {p.links.length > 0 && (
-                  <p className="links">
-                    {p.links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
-                  </p>
-                )}
-              </div>
-              <div>
-                <p>{p.how}</p>
-                <h4>{p.decision.title}</h4>
-                <p>{p.decision.text}</p>
-                <p className="stack">{p.stack.join(", ")}</p>
-              </div>
-            </article>
-          ))}
-          <h3 className="more-title">Smaller pieces</h3>
-          <ul className="more">
-            {moreCode.map((m) => (
-              <li key={m.href}><a href={m.href}>{m.name}</a><p>{m.text}</p></li>
-            ))}
-          </ul>
+        <section id="platform" className="wrap section" aria-labelledby="platform-title">
+          <h2 id="platform-title">Inside the platform I build at CyberCube</h2>
+          <p className="lead">
+            It scans AWS accounts, checks resources against compliance rules, and lets security teams ask questions in plain
+            language. Scroll to follow my part of it, in a simplified view.
+          </p>
+          <PlatformStory />
         </section>
 
-        <section id="background" className="wrap section" aria-labelledby="background-title">
-          <h2 id="background-title">Background</h2>
-          <dl className="skills">
-            {skills.map((s) => (
-              <div key={s.area}><dt>{s.area}</dt><dd>{s.items}</dd></div>
-            ))}
-          </dl>
-          <div className="earlier">
-            <div>
-              <h3>Education</h3>
-              <ul className="plain">
-                {education.map((e) => <li key={e.name}><strong>{e.name}</strong><span>{e.place}</span></li>)}
-              </ul>
+        <section className="band-deep" aria-labelledby="redact-title">
+          <div className="wrap section">
+            <h2 id="redact-title">Try to leak a secret</h2>
+            <p className="lead">
+              Edit the text. This is a small guardrail I wrote for this page, in the spirit of the one at work. It runs in
+              your browser and sends nothing.
+            </p>
+            <Redactor />
+          </div>
+        </section>
+
+        <section id="projects" aria-labelledby="projects-title">
+          <div className="wrap section projects-head"><h2 id="projects-title">Projects</h2></div>
+          <article className="project band-pale">
+            <div className="wrap project-grid">
+              <div className="project-text">
+                <h3>{codeguard.name}</h3>
+                <p className="project-summary">{codeguard.summary}</p>
+                <p>{codeguard.detail}</p>
+                <dl className="results">
+                  {codeguard.results.map((r) => <div key={r.label}><dt>{r.value}</dt><dd>{r.label}</dd></div>)}
+                </dl>
+                <p className="stack">{codeguard.stack.join(", ")}</p>
+              </div>
+              <GuardLoop />
             </div>
-            <div>
-              <h3>Certifications</h3>
-              <ul className="plain">
-                {certifications.map((c) => (
-                  <li key={c.name}>
-                    <strong>{c.name}</strong>
-                    <span>{c.place}{c.href && <>. <a href={c.href}>Verify certificate</a></>}</span>
-                  </li>
-                ))}
-              </ul>
+          </article>
+          <article className="project">
+            <div className="wrap project-grid flip">
+              <div className="project-text">
+                <h3>{bear.name}</h3>
+                <p className="project-summary">{bear.summary}</p>
+                <p>{bear.detail}</p>
+                <p className="stack">{bear.stack.join(", ")}</p>
+                <div className="actions">
+                  <a className="button" href={bear.demo}>Open the live demo</a>
+                  <a className="button quiet" href={bear.code}>Read the code</a>
+                </div>
+              </div>
+              <RouterDemo />
+            </div>
+          </article>
+          <div className="wrap">
+            <h3 className="more-title">More code</h3>
+            <ul className="more">
+              {moreCode.map((m) => (
+                <li key={m.href}><a href={m.href}><strong>{m.name}</strong><span>{m.text}</span></a></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="career" className="wrap section" aria-labelledby="career-title">
+          <h2 id="career-title">Career</h2>
+          <Career />
+        </section>
+
+        <section id="skills" className="band-pale skills-band" aria-labelledby="skills-title">
+          <div className="wrap section">
+            <h2 id="skills-title">Skills</h2>
+            <Skills />
+            <div className="background">
+              <div>
+                <h3>Education</h3>
+                <ul>{education.map((e) => <li key={e.name}><strong>{e.name}</strong><span>{e.place}</span></li>)}</ul>
+              </div>
+              <div>
+                <h3>Certifications</h3>
+                <ul>
+                  {certifications.map((c) => (
+                    <li key={c.name}>
+                      <strong>{c.name}</strong>
+                      <span>{c.place}{c.href && <>. <a href={c.href}>Verify certificate</a></>}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer id="contact" className="contact">
+      <footer id="contact" className="band-deep contact">
         <div className="wrap">
           <h2>Hiring for an AI engineering role?</h2>
           <p>Email is the quickest way to reach me.</p>

@@ -21,12 +21,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description: profile.description, images: ["/og.png"] },
 };
 
-export const viewport: Viewport = { themeColor: "#0b4f35" };
+export const viewport: Viewport = { themeColor: "#073826" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <a className="skip" href="#main">Skip to content</a>
         {children}
       </body>
