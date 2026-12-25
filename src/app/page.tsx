@@ -23,7 +23,7 @@ const jsonLd = {
   url: profile.site,
   address: { "@type": "PostalAddress", addressLocality: "New Delhi", addressCountry: "IN" },
   worksFor: { "@type": "Organization", name: "CyberCube Services Pvt. Ltd." },
-  sameAs: [profile.linkedin, profile.github],
+  sameAs: [profile.linkedin, profile.github, profile.blog],
 };
 
 const headline = ["I build LLM agents", "that have to show", "their evidence."];
@@ -32,7 +32,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <Header name={profile.name} />
+      <Header name={profile.name} blog={profile.blog} />
 
       <main id="main">
         <div id="top" className="hero">
@@ -55,6 +55,7 @@ export default function Home() {
               <p className="elsewhere">
                 <a href={profile.linkedin}>LinkedIn</a>
                 <a href={profile.github}>GitHub</a>
+                <a href={profile.blog}>Blog</a>
               </p>
             </div>
             <EvidenceRun />
@@ -189,6 +190,7 @@ export default function Home() {
             <a href={profile.phone.href}>{profile.phone.label}</a>
             <a href={profile.linkedin}>LinkedIn</a>
             <a href={profile.github}>GitHub</a>
+            <a href={profile.blog}>Blog</a>
           </p>
         </div>
       </footer>

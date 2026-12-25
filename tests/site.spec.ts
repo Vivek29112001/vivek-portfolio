@@ -90,3 +90,9 @@ test("unknown pages return the 404 page", async ({ page }) => {
   expect(res?.status()).toBe(404);
   await expect(page.getByRole("link", { name: "Go to the home page" })).toBeVisible();
 });
+
+test("blog is linked from the menu, the intro and the contact section", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(`a[href="${profile.blog}"]`)).toHaveCount(3);
+  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Blog" })).toBeVisible();
+});

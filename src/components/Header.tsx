@@ -10,7 +10,7 @@ const links = [
   { id: "contact", label: "Contact" },
 ];
 
-export function Header({ name }: { name: string }) {
+export function Header({ name, blog }: { name: string; blog: string }) {
   const [active, setActive] = useState("");
 
   useEffect(() => {
@@ -32,6 +32,7 @@ export function Header({ name }: { name: string }) {
         {links.map((l) => (
           <a key={l.id} href={`#${l.id}`} aria-current={active === l.id ? "true" : undefined}>{l.label}</a>
         ))}
+        <a href={blog}>Blog</a>
       </nav>
       <span className="header-progress" aria-hidden="true" />
     </header>
